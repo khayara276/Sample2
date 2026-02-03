@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Journey Together</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;family=Cormorant+Garamond:wght@300;400;600&amp;display=swap" rel="stylesheet">
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            width: 100%;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(180deg, #FFE8E8 0%, #E8D5F2 100%);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            min-height: 100%;
+            padding: 60px 40px 80px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Decorative watercolor flowers */
+        .watercolor-accent {
+            position: absolute;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        .flower-top-left {
+            top: 80px;
+            left: 20px;
+            width: 120px;
+            height: 120px;
+        }
+
+        .flower-top-right {
+            top: 100px;
+            right: 30px;
+            width: 100px;
+            height: 100px;
+        }
+
+        .flower-bottom-left {
+            bottom: 100px;
+            left: 40px;
+            width: 90px;
+            height: 90px;
+        }
+
+        .flower-bottom-right {
+            bottom: 120px;
+            right: 20px;
+            width: 110px;
+            height: 110px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 80px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .main-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4em;
+            background: linear-gradient(135deg, #D4AF37 0%, #F4E4C1 50%, #D4AF37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: titleShimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes titleShimmer {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.2); }
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: #8B6B8F;
+            font-weight: 300;
+            letter-spacing: 3px;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, rgba(212, 175, 55, 0.3) 0%, rgba(212, 175, 55, 0.6) 50%, rgba(212, 175, 55, 0.3) 100%);
+            transform: translateX(-50%);
+            z-index: 0;
+        }
+
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: -10px;
+            width: 20px;
+            height: 20px;
+            background: #FFB6C1;
+            border-radius: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 20px rgba(255, 182, 193, 0.6);
+        }
+
+        .timeline-line::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -10px;
+            width: 20px;
+            height: 20px;
+            background: #D4AF37;
+            border-radius: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+        }
+
+        /* Memory Cards */
+        .memory-card {
+            position: relative;
+            margin-bottom: 120px;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .memory-card.left {
+            text-align: right;
+            padding-right: calc(50% + 80px);
+        }
+
+        .memory-card.right {
+            text-align: left;
+            padding-left: calc(50% + 80px);
+        }
+
+        /* Timeline Node */
+        .timeline-node {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 30px;
+            height: 30px;
+            background: white;
+            border: 4px solid #FFB6C1;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            box-shadow: 0 0 0 8px rgba(255, 182, 193, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-node::after {
+            content: '❤️';
+            font-size: 14px;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+            50% { transform: scale(1); }
+        }
+
+        .memory-card:hover .timeline-node {
+            transform: translate(-50%, -50%) scale(1.2);
+            box-shadow: 0 0 0 12px rgba(255, 182, 193, 0.3);
+        }
+
+        /* Polaroid Frame */
+        .polaroid {
+            position: relative;
+            background: white;
+            padding: 15px 15px 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            display: inline-block;
+            max-width: 320px;
+            transform: rotate(0deg);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .memory-card.left .polaroid {
+            transform: rotate(-2deg);
+        }
+
+        .memory-card.right .polaroid {
+            transform: rotate(2deg);
+        }
+
+        .memory-card:hover .polaroid {
+            transform: rotate(0deg) translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        /* Corner Ribbons */
+        .corner-ribbon {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            overflow: hidden;
+        }
+
+        .ribbon-top-left {
+            top: 0;
+            left: 0;
+        }
+
+        .ribbon-top-right {
+            top: 0;
+            right: 0;
+        }
+
+        .ribbon-top-left::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #FFB6C1 50%, transparent 50%);
+            transform: rotate(0deg);
+        }
+
+        .ribbon-top-right::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(225deg, #E8D5F2 50%, transparent 50%);
+            transform: rotate(0deg);
+        }
+
+        /* Photo Placeholder */
+        .photo-frame {
+            width: 100%;
+            height: 260px;
+            background: linear-gradient(135deg, #FFF5F7 0%, #F8E8F5 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .couple-silhouette {
+            width: 80%;
+            height: 80%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .silhouette-svg {
+            width: 100%;
+            height: 100%;
+            opacity: 0.2;
+        }
+
+        /* Date Label */
+        .date-label {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.8em;
+            color: #D4AF37;
+            margin-top: 15px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .memory-title {
+            font-size: 1.3em;
+            color: #8B6B8F;
+            margin-top: 8px;
+            font-weight: 600;
+        }
+
+        /* Animations */
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .floating-heart {
+            position: absolute;
+            animation: floatUp 2s ease-out;
+            font-size: 24px;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        @keyframes floatUp {
+            to {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 20px 60px;
+            }
+
+            .main-title {
+                font-size: 2.5em;
+            }
+
+            .timeline-line {
+                left: 30px;
+            }
+
+            .memory-card.left,
+            .memory-card.right {
+                text-align: left;
+                padding-left: 80px;
+                padding-right: 20px;
+            }
+
+            .timeline-node {
+                left: 30px;
+            }
+
+            .polaroid {
+                max-width: 100%;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="container"><!-- Watercolor Flowers -->
+   <svg class="watercolor-accent flower-top-left" viewbox="0 0 120 120"><circle cx="60" cy="60" r="30" fill="#FFB6C1" opacity="0.6" /> <circle cx="45" cy="50" r="20" fill="#FFD1DC" opacity="0.5" /> <circle cx="75" cy="50" r="20" fill="#E8D5F2" opacity="0.5" /> <circle cx="60" cy="75" r="18" fill="#FFC0CB" opacity="0.5" />
+   </svg>
+   <svg class="watercolor-accent flower-top-right" viewbox="0 0 100 100"><circle cx="50" cy="50" r="25" fill="#E8D5F2" opacity="0.6" /> <circle cx="38" cy="45" r="18" fill="#FFB6C1" opacity="0.5" /> <circle cx="62" cy="45" r="18" fill="#FFD1DC" opacity="0.5" />
+   </svg>
+   <svg class="watercolor-accent flower-bottom-left" viewbox="0 0 90 90"><circle cx="45" cy="45" r="22" fill="#FFD1DC" opacity="0.6" /> <circle cx="35" cy="40" r="16" fill="#FFB6C1" opacity="0.5" /> <circle cx="55" cy="40" r="16" fill="#E8D5F2" opacity="0.5" />
+   </svg>
+   <svg class="watercolor-accent flower-bottom-right" viewbox="0 0 110 110"><circle cx="55" cy="55" r="28" fill="#FFC0CB" opacity="0.6" /> <circle cx="42" cy="48" r="19" fill="#E8D5F2" opacity="0.5" /> <circle cx="68" cy="48" r="19" fill="#FFB6C1" opacity="0.5" />
+   </svg><!-- Header -->
+   <div class="header">
+    <h1 class="main-title" id="main-title">Our Journey Together</h1>
+    <p class="subtitle">A Timeline of Love</p>
+   </div><!-- Timeline -->
+   <div class="timeline">
+    <div class="timeline-line"></div><!-- Memory 1 -->
+    <div class="memory-card left" data-memory="1">
+     <div class="timeline-node"></div>
+     <div class="polaroid">
+      <div class="corner-ribbon ribbon-top-left"></div>
+      <div class="corner-ribbon ribbon-top-right"></div>
+      <div class="photo-frame">
+       <div class="couple-silhouette">
+        <svg class="silhouette-svg" viewbox="0 0 200 200"><ellipse cx="80" cy="60" rx="20" ry="25" fill="#8B6B8F" /> <ellipse cx="120" cy="60" rx="20" ry="25" fill="#8B6B8F" /> <path d="M 60 80 Q 100 120 140 80" fill="#8B6B8F" /> <circle cx="100" cy="130" r="8" fill="#FFB6C1" />
+        </svg>
+       </div>
+      </div>
+      <div class="date-label" id="memory-1-date">
+       January 14, 2020
+      </div>
+      <div class="memory-title" id="memory-1-title">
+       The Day We Met
+      </div>
+     </div>
+    </div><!-- Memory 2 -->
+    <div class="memory-card right" data-memory="2">
+     <div class="timeline-node"></div>
+     <div class="polaroid">
+      <div class="corner-ribbon ribbon-top-left"></div>
+      <div class="corner-ribbon ribbon-top-right"></div>
+      <div class="photo-frame">
+       <div class="couple-silhouette">
+        <svg class="silhouette-svg" viewbox="0 0 200 200"><ellipse cx="75" cy="65" rx="22" ry="28" fill="#8B6B8F" /> <ellipse cx="125" cy="65" rx="22" ry="28" fill="#8B6B8F" /> <path d="M 50 90 Q 100 140 150 90" fill="#8B6B8F" /> <path d="M 80 110 Q 100 120 120 110" stroke="#FFB6C1" stroke-width="3" fill="none" />
+        </svg>
+       </div>
+      </div>
+      <div class="date-label" id="memory-2-date">
+       March 22, 2020
+      </div>
+      <div class="memory-title" id="memory-2-title">
+       Our First Date
+      </div>
+     </div>
+    </div><!-- Memory 3 -->
+    <div class="memory-card left" data-memory="3">
+     <div class="timeline-node"></div>
+     <div class="polaroid">
+      <div class="corner-ribbon ribbon-top-left"></div>
+      <div class="corner-ribbon ribbon-top-right"></div>
+      <div class="photo-frame">
+       <div class="couple-silhouette">
+        <svg class="silhouette-svg" viewbox="0 0 200 200"><ellipse cx="70" cy="70" rx="24" ry="30" fill="#8B6B8F" /> <ellipse cx="130" cy="70" rx="24" ry="30" fill="#8B6B8F" /> <path d="M 45 95 Q 100 150 155 95" fill="#8B6B8F" /> <circle cx="100" cy="40" r="15" fill="#FFD700" opacity="0.6" />
+        </svg>
+       </div>
+      </div>
+      <div class="date-label" id="memory-3-date">
+       August 5, 2020
+      </div>
+      <div class="memory-title" id="memory-3-title">
+       Summer Adventure
+      </div>
+     </div>
+    </div><!-- Memory 4 -->
+    <div class="memory-card right" data-memory="4">
+     <div class="timeline-node"></div>
+     <div class="polaroid">
+      <div class="corner-ribbon ribbon-top-left"></div>
+      <div class="corner-ribbon ribbon-top-right"></div>
+      <div class="photo-frame">
+       <div class="couple-silhouette">
+        <svg class="silhouette-svg" viewbox="0 0 200 200"><ellipse cx="75" cy="75" rx="23" ry="29" fill="#8B6B8F" /> <ellipse cx="125" cy="75" rx="23" ry="29" fill="#8B6B8F" /> <path d="M 50 100 Q 100 145 150 100" fill="#8B6B8F" /> <path d="M 85 40 L 100 50 L 115 40" stroke="#FF6B6B" stroke-width="3" fill="none" />
+        </svg>
+       </div>
+      </div>
+      <div class="date-label" id="memory-4-date">
+       December 25, 2020
+      </div>
+      <div class="memory-title" id="memory-4-title">
+       Our First Holiday
+      </div>
+     </div>
+    </div><!-- Memory 5 -->
+    <div class="memory-card left" data-memory="5">
+     <div class="timeline-node"></div>
+     <div class="polaroid">
+      <div class="corner-ribbon ribbon-top-left"></div>
+      <div class="corner-ribbon ribbon-top-right"></div>
+      <div class="photo-frame">
+       <div class="couple-silhouette">
+        <svg class="silhouette-svg" viewbox="0 0 200 200"><ellipse cx="70" cy="80" rx="25" ry="32" fill="#8B6B8F" /> <ellipse cx="130" cy="80" rx="25" ry="32" fill="#8B6B8F" /> <path d="M 40 105 Q 100 160 160 105" fill="#8B6B8F" /> <path d="M 100 50 L 90 65 L 100 75 L 110 65 Z" fill="#FFD700" />
+        </svg>
+       </div>
+      </div>
+      <div class="date-label" id="memory-5-date">
+       June 10, 2021
+      </div>
+      <div class="memory-title" id="memory-5-title">
+       Forever Begins
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+        const defaultConfig = {
+            main_title: "Our Journey Together",
+            memory_1_date: "January 14, 2020",
+            memory_1_title: "The Day We Met",
+            memory_2_date: "March 22, 2020",
+            memory_2_title: "Our First Date",
+            memory_3_date: "August 5, 2020",
+            memory_3_title: "Summer Adventure",
+            memory_4_date: "December 25, 2020",
+            memory_4_title: "Our First Holiday",
+            memory_5_date: "June 10, 2021",
+            memory_5_title: "Forever Begins"
+        };
+
+        async function onConfigChange(config) {
+            document.getElementById('main-title').textContent = config.main_title || defaultConfig.main_title;
+            
+            for (let i = 1; i <= 5; i++) {
+                const dateKey = `memory_${i}_date`;
+                const titleKey = `memory_${i}_title`;
+                
+                document.getElementById(`memory-${i}-date`).textContent = config[dateKey] || defaultConfig[dateKey];
+                document.getElementById(`memory-${i}-title`).textContent = config[titleKey] || defaultConfig[titleKey];
+            }
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["main_title", config.main_title || defaultConfig.main_title],
+                ["memory_1_date", config.memory_1_date || defaultConfig.memory_1_date],
+                ["memory_1_title", config.memory_1_title || defaultConfig.memory_1_title],
+                ["memory_2_date", config.memory_2_date || defaultConfig.memory_2_date],
+                ["memory_2_title", config.memory_2_title || defaultConfig.memory_2_title],
+                ["memory_3_date", config.memory_3_date || defaultConfig.memory_3_date],
+                ["memory_3_title", config.memory_3_title || defaultConfig.memory_3_title],
+                ["memory_4_date", config.memory_4_date || defaultConfig.memory_4_date],
+                ["memory_4_title", config.memory_4_title || defaultConfig.memory_4_title],
+                ["memory_5_date", config.memory_5_date || defaultConfig.memory_5_date],
+                ["memory_5_title", config.memory_5_title || defaultConfig.memory_5_title]
+            ]);
+        }
+
+        // Initialize Element SDK
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities: () => ({
+                    recolorables: [],
+                    borderables: [],
+                    fontEditable: undefined,
+                    fontSizeable: undefined
+                }),
+                mapToEditPanelValues
+            });
+        }
+
+        // Scroll-triggered fade-in animation
+        const memoryCards = document.querySelectorAll('.memory-card');
+
+        const observerOptions = {
+            threshold: 0.3,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                    createHeartBurst(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        memoryCards.forEach(card => observer.observe(card));
+
+        // Heart particle effect
+        function createHeartBurst(element) {
+            for(let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '❤️';
+                    heart.className = 'floating-heart';
+                    heart.style.left = (Math.random() * 80 + 10) + '%';
+                    heart.style.top = '50%';
+                    element.appendChild(heart);
+                    setTimeout(() => heart.remove(), 2000);
+                }, i * 150);
+            }
+        }
+
+        // Polaroid hover effect enhancement
+        const polaroids = document.querySelectorAll('.polaroid');
+        polaroids.forEach(polaroid => {
+            polaroid.addEventListener('mouseenter', () => {
+                const rect = polaroid.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+                
+                for(let i = 0; i < 3; i++) {
+                    setTimeout(() => {
+                        const sparkle = document.createElement('div');
+                        sparkle.innerHTML = '✨';
+                        sparkle.style.position = 'fixed';
+                        sparkle.style.left = centerX + (Math.random() - 0.5) * 100 + 'px';
+                        sparkle.style.top = centerY + (Math.random() - 0.5) * 100 + 'px';
+                        sparkle.style.fontSize = '20px';
+                        sparkle.style.pointerEvents = 'none';
+                        sparkle.style.zIndex = '1000';
+                        sparkle.style.animation = 'floatUp 1.5s ease-out';
+                        document.body.appendChild(sparkle);
+                        setTimeout(() => sparkle.remove(), 1500);
+                    }, i * 100);
+                }
+            });
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c823eb3e153a3b7',t:'MTc3MDEyNTAyOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
